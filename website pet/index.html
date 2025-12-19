@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Game - OOP & Promise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Virtual Pet Game</h1>
+            <p>OOP, Promise & Async/Await Demo</p>
+        </header>
+
+        <!-- Pet Selection -->
+        <div class="pet-selection" id="petSelection">
+            <h2>Pilih Pet Kamu</h2>
+            <div class="pet-options">
+                <div class="pet-card" onclick="selectPet('cat')">
+                    <div class="pet-icon">
+                        <img src="cat.jpg" alt="Kucing">
+                    </div>
+                    <h3>Kucing</h3>
+                    <p>Bisa memanjat</p>
+                </div>
+                <div class="pet-card" onclick="selectPet('dog')">
+                    <div class="pet-icon">
+                        <img src="dog.jpg" alt="Anjing">
+                    </div>
+                    <h3>Anjing</h3>
+                    <p>Bisa mengambil</p>
+                </div>
+                <div class="pet-card" onclick="selectPet('bird')">
+                    <div class="pet-icon">
+                        <img src="bird.jpg" alt="Burung">
+                    </div>
+                    <h3>Burung</h3>
+                    <p>Bisa terbang</p>
+                </div>
+            </div>
+            <div class="name-input">
+                <input type="text" id="petName" placeholder="Nama Pet Kamu" maxlength="15">
+                <button onclick="startGame()">Mulai Game</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div class="game-screen hidden" id="gameScreen">
+            <!-- Pet Display -->
+            <div class="pet-display">
+                <div class="pet-avatar" id="petAvatar">
+                    <img id="petAvatarImg" src="" alt="Pet">
+                </div>
+                <h2 id="petDisplayName">Jiro</h2>
+            </div>
+
+            <!-- Status Bars -->
+            <div class="status-container">
+                <div class="status-item">
+                    <div class="status-label">
+                        <span>Energy</span>
+                        <span id="energyValue">50</span>
+                    </div>
+                    <div class="status-bar">
+                        <div class="status-fill energy-fill" id="energyBar" style="width: 50%"></div>
+                    </div>
+                </div>
+                <div class="status-item">
+                    <div class="status-label">
+                        <span>Happiness</span>
+                        <span id="happinessValue">50</span>
+                    </div>
+                    <div class="status-bar">
+                        <div class="status-fill happiness-fill" id="happinessBar" style="width: 50%"></div>
+                    </div>
+                </div>
+                <div class="status-item">
+                    <div class="status-label">
+                        <span>Level</span>
+                        <span id="levelValue">1</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="action-btn" onclick="performAction('search')" id="searchBtn">
+                    <span class="btn-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </span>
+                    <span>Cari Makanan</span>
+                </button>
+                <button class="action-btn" onclick="performAction('play')" id="playBtn">
+                    <span class="btn-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                            <polyline points="17 2 12 7 7 2"></polyline>
+                        </svg>
+                    </span>
+                    <span>Bermain</span>
+                </button>
+                <button class="action-btn" onclick="performAction('sleep')" id="sleepBtn">
+                    <span class="btn-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                        </svg>
+                    </span>
+                    <span>Tidur</span>
+                </button>
+                <button class="action-btn" onclick="performAction('adventure')" id="adventureBtn">
+                    <span class="btn-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                            <polyline points="2 17 12 22 22 17"></polyline>
+                            <polyline points="2 12 12 17 22 12"></polyline>
+                        </svg>
+                    </span>
+                    <span>Petualangan</span>
+                </button>
+                <button class="action-btn special-btn" onclick="performSpecialAction()" id="specialBtn">
+                    <span class="btn-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </span>
+                    <span id="specialBtnText">Meow</span>
+                </button>
+            </div>
+
+            <!-- Activity Log -->
+            <div class="activity-log">
+                <h3>Activity Log</h3>
+                <div class="log-content" id="logContent">
+                    <p class="log-item">Game dimulai! Selamat datang!</p>
+                </div>
+            </div>
+
+            <!-- Reset Button -->
+            <div class="reset-section">
+                <button class="reset-btn" onclick="resetGame()">Reset Game</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
